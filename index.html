@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Gull Clicker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+        color: #f5f5f5;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        margin-top: 20px;
+        color: gold;
+    }
+
+    #gold {
+        font-size: 28px;
+        margin: 15px 0;
+    }
+
+    #goldButton {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: none;
+        background: radial-gradient(circle, gold, #b8860b);
+        font-size: 22px;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        transition: transform 0.1s;
+    }
+
+    #goldButton:active {
+        transform: scale(0.95);
+    }
+
+    .shop {
+        margin-top: 30px;
+    }
+
+    .item {
+        background: #333;
+        padding: 15px;
+        margin: 10px auto;
+        width: 280px;
+        border-radius: 10px;
+        border: 1px solid #555;
+    }
+
+    button.buy {
+        margin-top: 10px;
+        padding: 8px 15px;
+        background: gold;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button.buy:disabled {
+        background: #777;
+        cursor: not-allowed;
+    }
+</style>
+</head>
+<body>
+
+<h1>💰 Gull Clicker 💰</h1>
+
+<div id="gold">Gull: 0</div>
+
+<button id="goldButton">Grav gull</button>
+
+<div class="shop">
+    <h2>Butikk</h2>
+
+    <div class="item">
+        <strong>⛏️ Gruvearbeider</strong><br>
+        Gir +1 gull / sek<br>
+        Pris: <span id="minerCost">10</span>
+        <br>
+        <button class="buy" onclick="buyMiner()">Kjøp</button>
+        <div>Eid: <span id="miners">0</span></div>
+    </div>
+
+    <div class="item">
+        <strong>🏭 Gullgruve</strong><br>
+        Gir +5 gull / sek<br>
+        Pris: <span id="mineCost">100</span>
+        <br>
+        <button class="buy" onclick="buyMine()">Kjøp</button>
+        <div>Eid: <span id="mines">0</span></div>
+    </div>
+</div>
+
+<script>
+let gold = 0;
+
+let miners = 0;
+let minerCost = 10;
+
+let mines = 0;
+let mineCost = 100;
+
+// Klikk på gull
+document.getElementById("goldButton").addEventListener("click", () => {
+    gold++;
+    updateUI();
+});
+
+// Kjøp gruvearbeider
+function buyMiner() {
+    if (gold >= minerCost) {
+        gold -= minerCost;
+        miners++;
+        minerCost = Math.floor(minerCost * 1.15);
+        updateUI();
+    }
+}
+
+// Kjøp gullgruve
+function buyMine() {
+    if (gold >= mineCost) {
+        gold -= mineCost;
+        mines++;
+        mineCost = Math.floor(mineCost * 1.20);
+        updateUI();
+    }
+}
+
+// Passiv gullproduksjon
+setInterval(() => {
+    gold += miners * 1;
+    gold += mines * 5;
+    updateUI();
+}, 1000);
+
+// Oppdater skjerm
+function updateUI() {
+    document.getElementById("gold").innerText = "Gull: " + Math.floor(gold);
+    document.getElementById("miners").innerText = miners;
+    document.getElementById("mines").innerText = mines;
+    document.getElementById("minerCost").innerText = minerCost;
+    document.getElementById("mineCost").innerText = mineCost;
+}
+</script>
+
+</body>
+</html>
